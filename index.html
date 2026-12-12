@@ -4,50 +4,52 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kinosaki</title>
-  <link rel="icon" type="image/png" href="https://file.garden/aYCdlBqIC3TWlgqn/Kinosaki.Mei.full.4611502-modified.png" />
+  <link rel="icon" type="image/png" href="./avatar.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Nunito:ital,wght@0,200..900;1,200..900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07112d;
-      --bg-overlay: rgba(5, 12, 34, 0.52);
-      --surface: rgba(8, 20, 48, 0.82);
-      --tile: rgba(20, 39, 79, 0.86);
-      --tile-hover: rgba(34, 56, 101, 0.96);
-      --text: #edf1ff;
-      --muted: #b9c8ec;
-      --primary: #ff786c;
-      --heading: #fff0dd;
-      --border: rgba(117, 151, 229, 0.38);
-      --chip-a: rgba(116, 49, 76, 0.82);
-      --chip-a-text: #ffe0d7;
-      --chip-b: rgba(31, 59, 111, 0.88);
-      --chip-b-text: #dce7ff;
+      --font-head: 'Fredoka', system-ui, sans-serif;
+      --font-body: 'Nunito', system-ui, sans-serif;
+      --bg: #130819;
+      --bg-overlay: rgba(18, 6, 24, 0.56);
+      --surface: rgba(28, 12, 36, 0.84);
+      --tile: rgba(52, 24, 64, 0.86);
+      --tile-hover: rgba(74, 34, 90, 0.96);
+      --text: #fdf2f8;
+      --muted: #d8b4d8;
+      --primary: #ff66b2;
+      --heading: #ffe4f2;
+      --border: rgba(216, 96, 168, 0.38);
+      --chip-a: rgba(144, 48, 96, 0.82);
+      --chip-a-text: #ffe2f0;
+      --chip-b: rgba(66, 32, 84, 0.88);
+      --chip-b-text: #f6d8f2;
     }
     html.light {
-      --bg: #e9edfb;
-      --bg-overlay: rgba(228, 234, 251, 0.70);
-      --surface: rgba(245, 247, 255, 0.88);
-      --tile: rgba(219, 228, 250, 0.94);
-      --tile-hover: rgba(203, 215, 245, 0.98);
-      --text: #18264b;
-      --muted: #4e5e84;
-      --primary: #c74550;
-      --heading: #762b43;
-      --border: rgba(83, 111, 177, 0.42);
-      --chip-a: rgba(255, 218, 211, 0.94);
-      --chip-a-text: #7a2c3b;
-      --chip-b: rgba(210, 222, 249, 0.95);
-      --chip-b-text: #293e70;
+      --bg: #fceef7;
+      --bg-overlay: rgba(250, 232, 246, 0.72);
+      --surface: rgba(255, 246, 252, 0.88);
+      --tile: rgba(244, 220, 238, 0.94);
+      --tile-hover: rgba(235, 202, 228, 0.98);
+      --text: #2b102c;
+      --muted: #6d456b;
+      --primary: #c22575;
+      --heading: #5a1448;
+      --border: rgba(168, 68, 128, 0.38);
+      --chip-a: rgba(255, 212, 234, 0.94);
+      --chip-a-text: #781848;
+      --chip-b: rgba(232, 212, 242, 0.95);
+      --chip-b-text: #481848;
     }
 
     body { 
-      font-family: 'Montserrat', system-ui, sans-serif; 
+      font-family: var(--font-body); 
       color: var(--text); 
       background-color: var(--bg);
-      background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('./wallhaven-3q2rqd.jpg');
+      background-image: linear-gradient(var(--bg-overlay), var(--bg-overlay)), url('./wallpaper.jpg');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -55,8 +57,12 @@
       transition: color .5s ease, background-color .5s ease; 
     }
 
+    h1, h2, h3, .tile, .pill, .live-badge, .widget-link {
+      font-family: var(--font-head);
+    }
+
     body.wallpaper-only {
-      background-image: url('./wallhaven-3q2rqd.jpg');
+      background-image: url('./wallpaper.jpg');
     }
 
     @keyframes fade-up { 
@@ -66,6 +72,8 @@
 
     .fade-up { animation: fade-up .5s cubic-bezier(0.2,0,0,1) both; }
     .d2 { animation-delay:.08s }
+    .d3 { animation-delay:.16s }
+    .d4 { animation-delay:.24s }
     
     .spring { transition: transform .35s cubic-bezier(0.34,1.56,0.64,1), border-color .2s, background .2s, box-shadow .2s, filter .2s; }
 
@@ -74,7 +82,13 @@
       position: relative;
       background: var(--surface); 
       border-color: var(--border); 
-      transition: background 0.35s ease, border-color 0.35s ease;
+      transition: translate 0.32s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.32s cubic-bezier(0.4, 0, 0.2, 1), background 0.35s ease, border-color 0.32s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .card:hover {
+      translate: 0 -3px;
+      border-color: color-mix(in srgb, var(--primary) 65%, transparent);
+      box-shadow: 0 22px 44px color-mix(in srgb, var(--primary) 22%, rgba(0, 0, 0, 0.45));
     }
 
     /* Dynamic cursor-tracking border spotlight */
@@ -107,9 +121,125 @@
     .tile { background: var(--tile); }
     .tile:hover { background: var(--tile-hover); }
 
+    :where(.glow-btn) {
+      position: relative;
+    }
+
+    .glow-btn {
+      overflow: hidden;
+    }
+
+    .glow-btn > * {
+      position: relative;
+      z-index: 3;
+    }
+
+    .glow-btn::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: radial-gradient(
+        120px circle at var(--btn-x, -999px) var(--btn-y, -999px),
+        color-mix(in srgb, var(--primary) 55%, transparent) 0%,
+        color-mix(in srgb, var(--primary) 20%, transparent) 48%,
+        transparent 78%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 2;
+    }
+
+    .glow-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        140px circle at var(--btn-x, -999px) var(--btn-y, -999px),
+        color-mix(in srgb, var(--primary) 14%, transparent) 0%,
+        color-mix(in srgb, var(--primary) 5%, transparent) 50%,
+        transparent 80%
+      );
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      z-index: 1;
+    }
+
+    .glow-btn:hover {
+      filter: drop-shadow(0 0 10px color-mix(in srgb, var(--primary) 20%, transparent));
+    }
+
+    .glow-btn:hover::before,
+    .glow-btn:hover::after {
+      opacity: 1;
+    }
+
     .pill:hover {
       filter: brightness(1.15);
     }
+
+    .live-badge {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      background: var(--tile);
+      border-radius: 999px;
+      padding: 2px 9px;
+      white-space: nowrap;
+    }
+
+    .widget-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .widget-link:hover {
+      opacity: 0.85;
+      transform: translateX(2px);
+    }
+
+    .lastfm-art[data-broken="true"] {
+      display: none;
+    }
+
+    .lastfm-art[data-broken="true"] + .lastfm-fallback {
+      display: block;
+    }
+
+    .lastfm-fallback {
+      display: none;
+    }
+
+    .status-dot {
+      position: absolute;
+      right: -1px;
+      bottom: -1px;
+      width: 14px;
+      height: 14px;
+      border-radius: 999px;
+      border: 2px solid var(--bg);
+    }
+
+    .status-dot.online { background: #3ba55d; }
+    .status-dot.idle { background: #faa61a; }
+    .status-dot.dnd { background: #ed4245; }
+    .status-dot.offline { background: #80868b; }
   </style>
 </head>
 <body class="min-h-screen antialiased overflow-x-hidden">
@@ -119,103 +249,154 @@
 
   <!-- Theme toggle -->
   <button id="themeToggle" aria-label="Toggle color theme"
-    class="spring fixed right-4 top-4 lg:right-6 lg:top-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md hover:scale-110"
+    class="glow-btn spring fixed right-4 top-4 lg:right-6 lg:top-6 z-50 flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md hover:scale-110"
     style="background: var(--surface); border-color: var(--border); color: var(--primary);">
     <svg id="iconMoon" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     <svg id="iconSun" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
   </button>
 
-  <!-- Centered 2-Card Layout -->
-  <main class="relative z-10 mx-auto flex min-h-screen lg:h-screen lg:max-h-screen max-w-5xl flex-col justify-center px-4 py-8 lg:py-6 lg:px-8">
+  <!-- Centered Layout -->
+  <main class="relative z-10 mx-auto flex min-h-screen max-w-5xl flex-col justify-center px-4 pt-10 pb-16 lg:py-12 lg:px-8">
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 items-stretch w-full my-auto">
+    <div class="w-full my-auto flex flex-col gap-6 lg:gap-7">
+      <!-- Top 2-Card Bento -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6 items-stretch w-full">
 
-      <!-- CARD 1: Profile & About Me -->
-      <section class="card fade-up rounded-3xl border p-6 lg:p-7 backdrop-blur-md shadow-2xl flex flex-col justify-between h-full">
-        <div class="relative z-10">
-          <!-- Profile Header -->
-          <div class="flex items-center gap-4">
-            <img
-              src="https://file.garden/aYCdlBqIC3TWlgqn/Kinosaki.Mei.full.4611502-modified.png"
-              alt="Kinosaki avatar"
-              class="h-20 w-20 lg:h-24 lg:w-24 rounded-full border-2 object-cover shadow-lg shrink-0" style="border-color: var(--border); background: var(--tile);"
-            />
-            <div class="flex flex-col min-w-0">
-              <h1 class="text-2xl lg:text-3xl font-extrabold tracking-tight truncate" style="color: var(--heading);">Kinosaki</h1>
-              <p class="text-sm font-medium mt-0.5 truncate" style="color: var(--muted);">he/him · India · Jan 31</p>
-              <div class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold" style="color: var(--primary);">
-                <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                <span id="localTime">--:--:-- -- (IST)</span>
+        <!-- CARD 1: Profile & About Me -->
+        <section class="card fade-up rounded-3xl border p-6 lg:p-7 backdrop-blur-md shadow-2xl flex flex-col justify-between h-full">
+          <div class="relative z-10">
+            <!-- Profile Header -->
+            <div class="flex items-center gap-4">
+              <img
+                src="./avatar.png"
+                alt="Kinosaki avatar"
+                class="h-20 w-20 lg:h-24 lg:w-24 rounded-full border-2 object-cover shadow-lg shrink-0" style="border-color: var(--border); background: var(--tile);"
+              />
+              <div class="flex flex-col min-w-0">
+                <h1 class="text-2xl lg:text-3xl font-extrabold tracking-tight truncate" style="color: var(--heading);">Kinosaki</h1>
+                <p class="text-sm font-medium mt-0.5 truncate" style="color: var(--muted);">he/him · India · Jan 31</p>
+                <div class="mt-1.5 inline-flex items-center gap-1.5 text-xs font-semibold" style="color: var(--primary);">
+                  <svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                  <span id="localTime">--:--:-- -- (IST)</span>
+                </div>
               </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="h-px w-full my-5" style="background: var(--border);"></div>
+
+            <!-- Bio -->
+            <div>
+              <h2 class="mb-2 text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">About</h2>
+              <p class="text-sm leading-relaxed font-normal" style="color: var(--muted);">
+                hello! im into music, anime, reading manga, manhwa, light novels, fiction and more! im not much of a gamer and as a sport i play badminton occasionally. my fav genres are action, romance and slice of life!
+              </p>
             </div>
           </div>
 
-          <!-- Divider -->
-          <div class="h-px w-full my-5" style="background: var(--border);"></div>
+          <!-- Tags / Pills -->
+          <ul class="relative z-10 mt-5 flex flex-wrap gap-2">
+            <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-a); color: var(--chip-a-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">12th Grade</li>
+            <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-a); color: var(--chip-a-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">17 yrs</li>
+            <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-a); color: var(--chip-a-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">PCM</li>
+            <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Music</li>
+            <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Animanga</li>
+            <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Tech</li>
+            <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Gaming</li>
+            <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Badminton</li>
+          </ul>
+        </section>
 
-          <!-- Bio -->
-          <div>
-            <h2 class="mb-2 text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">About</h2>
-            <p class="text-sm leading-relaxed font-normal" style="color: var(--muted);">
-              hello! im into music, anime, reading manga, manhwa, light novels, fiction and more! im not much of a gamer and as a sport i play badminton occasionally. my fav genres are action, romance and slice of life!
-            </p>
+        <!-- CARD 2: Connect Socials -->
+        <section class="card fade-up d2 rounded-3xl border p-6 lg:p-7 backdrop-blur-md shadow-2xl flex flex-col justify-between h-full" aria-labelledby="social-heading">
+          <div class="relative z-10 mb-4">
+            <h2 id="social-heading" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Connect</h2>
+          </div>
+          <nav class="relative z-10 grid grid-cols-2 grid-rows-4 gap-3 flex-1">
+            <a href="https://x.com/kinoosaki2" target="_blank" rel="noopener" class="tile glow-btn spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
+              <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.23H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <span class="truncate">Twitter</span>
+            </a>
+            <a href="https://discord.com/users/947775206141870111" target="_blank" rel="noopener" class="tile glow-btn spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
+              <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
+              <span class="truncate">Discord</span>
+            </a>
+            <a href="https://github.com/kinoosaki" target="_blank" rel="noopener" class="tile glow-btn spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
+              <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+              <span class="truncate">GitHub</span>
+            </a>
+            <a href="https://www.reddit.com/user/kinoosaki/" target="_blank" rel="noopener" class="tile glow-btn spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
+              <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
+              <span class="truncate">Reddit</span>
+            </a>
+            <a href="https://open.spotify.com/user/31y7qiwjuxzkzaxryynn6gmyyhr4" target="_blank" rel="noopener" class="tile glow-btn spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
+              <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+              <span class="truncate">Spotify</span>
+            </a>
+            <a href="https://www.last.fm/user/itsyuriko" target="_blank" rel="noopener" class="tile glow-btn spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
+              <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M10.584 17.209l-.88-2.392s-1.43 1.596-3.573 1.596c-1.897 0-3.244-1.65-3.244-4.289 0-3.381 1.704-4.59 3.381-4.59 2.419 0 3.188 1.567 3.849 3.574l.88 2.75c.88 2.669 2.529 4.811 7.283 4.811 3.409 0 5.719-1.044 5.719-3.793 0-2.226-1.265-3.381-3.629-3.931l-1.757-.385c-1.21-.275-1.568-.77-1.568-1.594 0-.935.742-1.484 1.952-1.484 1.32 0 2.034.495 2.144 1.677l2.749-.33c-.22-2.474-1.926-3.491-4.729-3.491-2.474 0-4.894.935-4.894 3.931 0 1.869.908 3.051 3.188 3.601l1.869.44c1.374.33 1.869.908 1.869 1.703 0 1.016-.989 1.43-2.859 1.43-2.772 0-3.929-1.457-4.591-3.465l-.902-2.75C11.854 7.717 10.088 6 6.137 6 2.252 6 0 8.474 0 12.179c0 3.574 1.814 6.236 5.967 6.236 3.079.001 4.617-1.206 4.617-1.206z"/></svg>
+              <span class="truncate">Last.fm</span>
+            </a>
+            <a href="https://anilist.co/user/Kinosaki/" target="_blank" rel="noopener" class="tile glow-btn spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
+              <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M6.361 2.943 0 21.056h4.942l1.077-3.133H11.4l1.052 3.133H22.9c.71 0 1.1-.392 1.1-1.101V17.53c0-.71-.39-1.1-1.1-1.1h-6.483V4.045c0-.71-.392-1.102-1.101-1.102h-3.532c-.71 0-1.1.392-1.1 1.102v1.25L8.967 2.943c-.252-.755-.971-1.102-1.75-.919-.78.182-1.078.807-1.078.807l.222.112Zm1.513 5.516 1.789 5.26H6.087l1.787-5.26Z"/></svg>
+              <span class="truncate">AniList</span>
+            </a>
+            <a href="https://t.me/kinoosakii" target="_blank" rel="noopener" class="tile glow-btn spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
+              <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M23.91 3.79L20.3 20.84c-.25 1.21-.98 1.5-2 .94l-5.5-4.07-2.66 2.57c-.3.3-.55.56-1.1.56-.72 0-.6-.27-.84-.95L6.3 13.7l-5.45-1.7c-1.18-.36-1.19-1.16.26-1.75l21.26-8.2c.97-.43 1.9.24 1.53 1.73z"/></svg>
+              <span class="truncate">Telegram</span>
+            </a>
+          </nav>
+        </section>
+
+      </div>
+
+      <!-- Widgets -->
+      <section class="fade-up d3" id="widgets" aria-labelledby="widgets-heading">
+        <div class="mb-3 px-1">
+          <h2 id="widgets-heading" class="text-sm font-bold uppercase tracking-wider" style="color: var(--heading);">Widgets</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+          <!-- GitHub Widget -->
+          <div class="card rounded-3xl border p-5 backdrop-blur-md shadow-2xl flex flex-col justify-between" id="githubWidget">
+            <div class="relative z-10 flex items-center justify-between gap-2 mb-3.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">GitHub</h3>
+              <span class="live-badge">live</span>
+            </div>
+            <div class="widget-body relative z-10 flex-1 flex flex-col justify-between text-sm" data-state="loading" style="color: var(--muted);">
+              <span class="italic">loading…</span>
+            </div>
+          </div>
+
+          <!-- Discord Widget -->
+          <div class="card rounded-3xl border p-5 backdrop-blur-md shadow-2xl flex flex-col justify-between" id="discordWidget">
+            <div class="relative z-10 flex items-center justify-between gap-2 mb-3.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Discord</h3>
+              <span class="live-badge">status</span>
+            </div>
+            <div class="widget-body relative z-10 flex-1 flex flex-col justify-between text-sm" data-state="loading" style="color: var(--muted);">
+              <span class="italic">loading…</span>
+            </div>
+          </div>
+
+          <!-- Listening Widget (Last.fm) -->
+          <div class="card rounded-3xl border p-5 backdrop-blur-md shadow-2xl flex flex-col justify-between" id="listeningWidget">
+            <div class="relative z-10 flex items-center justify-between gap-2 mb-3.5">
+              <h3 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Listening</h3>
+              <span class="live-badge">last.fm</span>
+            </div>
+            <div class="relative z-10 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <img id="lastfmArt" class="lastfm-art block w-full h-auto" width="300" height="168" alt="Recently played tracks on Last.fm" />
+                <p class="lastfm-fallback text-xs leading-relaxed" style="color: var(--muted);">
+                  can't reach last.fm right now — <a href="https://www.last.fm/user/itsyuriko" target="_blank" rel="noopener" class="underline" style="color: var(--primary);">open the profile ↗</a>
+                </p>
+              </div>
+              <a class="widget-link" href="https://www.last.fm/user/itsyuriko" target="_blank" rel="noopener">open last.fm ↗</a>
+            </div>
           </div>
         </div>
-
-        <!-- Tags / Pills -->
-        <ul class="relative z-10 mt-5 flex flex-wrap gap-2">
-          <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-a); color: var(--chip-a-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">12th Grade</li>
-          <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-a); color: var(--chip-a-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">17 yrs</li>
-          <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-a); color: var(--chip-a-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">PCM</li>
-          <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Music</li>
-          <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Animanga</li>
-          <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Tech</li>
-          <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Gaming</li>
-          <li class="pill spring rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset hover:-translate-y-0.5" style="background: var(--chip-b); color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">Badminton</li>
-        </ul>
       </section>
-
-      <!-- CARD 2: Connect Socials -->
-      <section class="card fade-up d2 rounded-3xl border p-6 lg:p-7 backdrop-blur-md shadow-2xl flex flex-col justify-between h-full" aria-labelledby="social-heading">
-        <div class="relative z-10 mb-4">
-          <h2 id="social-heading" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Connect</h2>
-        </div>
-        <nav class="relative z-10 grid grid-cols-2 grid-rows-4 gap-3 flex-1">
-          <a href="https://x.com/kinoosaki" target="_blank" rel="noopener" class="tile spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
-            <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.23H2.744l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622Zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-            <span class="truncate">Twitter</span>
-          </a>
-          <a href="https://discord.com/users/947775206141870111" target="_blank" rel="noopener" class="tile spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
-            <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>
-            <span class="truncate">Discord</span>
-          </a>
-          <a href="https://github.com/kinoosaki" target="_blank" rel="noopener" class="tile spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
-            <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            <span class="truncate">GitHub</span>
-          </a>
-          <a href="https://www.reddit.com/user/kinoosaki/" target="_blank" rel="noopener" class="tile spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
-            <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.498.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.463 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.688-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
-            <span class="truncate">Reddit</span>
-          </a>
-          <a href="https://open.spotify.com/user/31y7qiwjuxzkzaxryynn6gmyyhr4" target="_blank" rel="noopener" class="tile spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
-            <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
-            <span class="truncate">Spotify</span>
-          </a>
-          <a href="https://www.last.fm/user/itsyuriko" target="_blank" rel="noopener" class="tile spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
-            <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M10.584 17.209l-.88-2.392s-1.43 1.596-3.573 1.596c-1.897 0-3.244-1.65-3.244-4.289 0-3.381 1.704-4.59 3.381-4.59 2.419 0 3.188 1.567 3.849 3.574l.88 2.75c.88 2.669 2.529 4.811 7.283 4.811 3.409 0 5.719-1.044 5.719-3.793 0-2.226-1.265-3.381-3.629-3.931l-1.757-.385c-1.21-.275-1.568-.77-1.568-1.594 0-.935.742-1.484 1.952-1.484 1.32 0 2.034.495 2.144 1.677l2.749-.33c-.22-2.474-1.926-3.491-4.729-3.491-2.474 0-4.894.935-4.894 3.931 0 1.869.908 3.051 3.188 3.601l1.869.44c1.374.33 1.869.908 1.869 1.703 0 1.016-.989 1.43-2.859 1.43-2.772 0-3.929-1.457-4.591-3.465l-.902-2.75C11.854 7.717 10.088 6 6.137 6 2.252 6 0 8.474 0 12.179c0 3.574 1.814 6.236 5.967 6.236 3.079.001 4.617-1.206 4.617-1.206z"/></svg>
-            <span class="truncate">Last.fm</span>
-          </a>
-          <a href="https://anilist.co/user/Kinosaki/" target="_blank" rel="noopener" class="tile spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
-            <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M6.361 2.943 0 21.056h4.942l1.077-3.133H11.4l1.052 3.133H22.9c.71 0 1.1-.392 1.1-1.101V17.53c0-.71-.39-1.1-1.1-1.1h-6.483V4.045c0-.71-.392-1.102-1.101-1.102h-3.532c-.71 0-1.1.392-1.1 1.102v1.25L8.967 2.943c-.252-.755-.971-1.102-1.75-.919-.78.182-1.078.807-1.078.807l.222.112Zm1.513 5.516 1.789 5.26H6.087l1.787-5.26Z"/></svg>
-            <span class="truncate">AniList</span>
-          </a>
-          <a href="https://t.me/kinoosakii" target="_blank" rel="noopener" class="tile spring group flex items-center justify-center gap-3 rounded-2xl px-4 py-3 text-base font-bold ring-1 ring-inset hover:-translate-y-0.5" style="color: var(--chip-b-text); --tw-ring-color: color-mix(in srgb, var(--border) 60%, transparent);">
-            <svg class="h-6 w-6 shrink-0" style="fill: var(--primary);" viewBox="0 0 24 24"><path d="M23.91 3.79L20.3 20.84c-.25 1.21-.98 1.5-2 .94l-5.5-4.07-2.66 2.57c-.3.3-.55.56-1.1.56-.72 0-.6-.27-.84-.95L6.3 13.7l-5.45-1.7c-1.18-.36-1.19-1.16.26-1.75l21.26-8.2c.97-.43 1.9.24 1.53 1.73z"/></svg>
-            <span class="truncate">Telegram</span>
-          </a>
-        </nav>
-      </section>
-
     </div>
 
   </main>
@@ -225,14 +406,14 @@
   </footer>
 
   <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2">
-    <a href="./wallhaven-3q2rqd.jpg" download
-      class="spring flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md hover:scale-110"
+    <a href="./wallpaper.jpg" download
+      class="glow-btn spring flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md hover:scale-110"
       style="background: var(--surface); border-color: var(--border); color: var(--primary);"
       aria-label="Download wallpaper" title="Download wallpaper">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
     </a>
     <button id="wallpaperToggle" type="button" aria-label="Show wallpaper only" title="Show wallpaper only"
-      class="spring flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md hover:scale-110"
+      class="glow-btn spring flex h-11 w-11 items-center justify-center rounded-full border backdrop-blur-md hover:scale-110"
       style="background: var(--surface); border-color: var(--border); color: var(--primary);">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
     </button>
@@ -248,6 +429,7 @@
       const footer = document.querySelector('footer');
       const iconMoon = document.getElementById('iconMoon');
       const iconSun = document.getElementById('iconSun');
+      let theme = 'dark';
       function applyTheme(mode) {
         if (mode === 'light') { 
           root.classList.add('light'); 
@@ -258,13 +440,181 @@
           iconSun.classList.add('hidden'); 
           iconMoon.classList.remove('hidden'); 
         }
+        syncLastfm();
       }
-      let theme = 'dark';
-      applyTheme(theme);
       toggle.addEventListener('click', () => { 
         theme = theme === 'dark' ? 'light' : 'dark'; 
         applyTheme(theme); 
       });
+
+      /* ---- Widgets: Last.fm (transparent & theme-aware) + GitHub ---- */
+      const LASTFM_CARD =
+        'https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=itsyuriko' +
+        '&count=3&width=300&radius=0&header=0&profile=off&footer=off&stats=off&art=1&time=1';
+      const LASTFM_PALETTE = {
+        dark:
+          '&theme=dark&bg_color=13081900&text_color=fdf2f8&artist_color=d8b4d8&meta_color=b08ab5' +
+          '&accent_color=ff66b2&logo_color=ffe4f2&loved_color=ff66b2',
+        light:
+          '&theme=light&bg_color=fff6fc00&text_color=2b102c&artist_color=6d456b&meta_color=8c628a' +
+          '&accent_color=c22575&logo_color=5a1448&loved_color=c22575'
+      };
+      let lastfmWired = false;
+      function syncLastfm() {
+        const img = document.getElementById('lastfmArt');
+        if (!img) return;
+        if (!lastfmWired) {
+          lastfmWired = true;
+          img.addEventListener('error', () => img.setAttribute('data-broken', 'true'));
+          img.addEventListener('load', () => img.removeAttribute('data-broken'));
+        }
+        const next = LASTFM_CARD + (LASTFM_PALETTE[theme] || LASTFM_PALETTE.dark);
+        if (img.src !== next) img.src = next;
+      }
+
+      function esc(v) {
+        return String(v == null ? '' : v).replace(/[&<>"']/g, (c) => (
+          { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+        ));
+      }
+      function fmtNum(n) {
+        try {
+          return new Intl.NumberFormat('en-US').format(Number(n) || 0);
+        } catch (e) {
+          return String(Number(n) || 0);
+        }
+      }
+      function loadGithub() {
+        const el = document.getElementById('githubWidget');
+        if (!el) return;
+        const body = el.querySelector('.widget-body');
+        if (!body) return;
+        fetch('https://api.github.com/users/kinoosaki')
+          .then((res) => {
+            if (!res.ok) throw new Error('github');
+            return res.json();
+          })
+          .then((u) => {
+            body.setAttribute('data-state', 'ready');
+            body.innerHTML =
+              '<div>' +
+                '<div class="flex items-center gap-3">' +
+                  '<img src="' + esc(u.avatar_url) + '" alt="" class="h-12 w-12 rounded-full border-2 object-cover shrink-0" style="border-color: var(--border); background: var(--tile);" />' +
+                  '<div class="min-w-0">' +
+                    '<div class="font-bold text-sm truncate" style="color: var(--heading);">' + esc(u.name || u.login) + '</div>' +
+                    '<div class="text-xs truncate" style="color: var(--muted);">@' + esc(u.login) + '</div>' +
+                  '</div>' +
+                '</div>' +
+                (u.bio ? '<p class="mt-2.5 text-xs leading-relaxed line-clamp-2" style="color: var(--muted);">' + esc(u.bio) + '</p>' : '') +
+                '<div class="mt-3 flex gap-6">' +
+                  '<div><b class="block text-base font-bold tabular-nums" style="color: var(--text);">' + fmtNum(u.public_repos) + '</b><span class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">repos</span></div>' +
+                  '<div><b class="block text-base font-bold tabular-nums" style="color: var(--text);">' + fmtNum(u.followers) + '</b><span class="text-[10px] uppercase tracking-wider" style="color: var(--muted);">followers</span></div>' +
+                '</div>' +
+              '</div>' +
+              '<a class="widget-link mt-3" href="' + esc(u.html_url) + '" target="_blank" rel="noopener">open github ↗</a>';
+          })
+          .catch(() => {
+            body.setAttribute('data-state', 'error');
+            body.innerHTML =
+              '<p class="text-xs leading-relaxed" style="color: var(--muted);">couldn\'t reach GitHub right now.</p>' +
+              '<a class="widget-link mt-3" href="https://github.com/kinoosaki" target="_blank" rel="noopener">open github ↗</a>';
+          });
+      }
+
+      /* ---- Presence (Lanyard) ---- */
+      const DISCORD_ID = '947775206141870111';
+      const STATUS_LABEL = {
+        online: 'online',
+        idle: 'idle',
+        dnd: 'do not disturb',
+        offline: 'offline'
+      };
+      function discordAvatar(user) {
+        if (user && user.avatar) {
+          const ext = user.avatar.indexOf('a_') === 0 ? 'gif' : 'png';
+          return 'https://cdn.discordapp.com/avatars/' + user.id + '/' + user.avatar + '.' + ext + '?size=128';
+        }
+        return 'https://cdn.discordapp.com/embed/avatars/0.png';
+      }
+      function renderDiscord(d) {
+        const el = document.getElementById('discordWidget');
+        if (!el) return;
+        const body = el.querySelector('.widget-body');
+        if (!body) return;
+
+        const user = d.discord_user || {};
+        const name = user.global_name || user.username || 'Kinosaki';
+        const status = d.discord_status || 'offline';
+        const activities = d.activities || [];
+
+        let custom = null;
+        let primary = null;
+        for (let i = 0; i < activities.length; i++) {
+          const a = activities[i];
+          if (a.type === 4 && a.state) custom = a;
+          else if (a.name !== 'Spotify' && !primary) primary = a;
+        }
+
+        let extra = '';
+        if (custom) {
+          extra += '<p class="mt-2.5 text-xs leading-relaxed line-clamp-2" style="color: var(--muted);">' + esc(custom.state) + '</p>';
+        }
+        if (primary) {
+          extra +=
+            '<p class="mt-2 text-xs leading-relaxed line-clamp-2" style="color: var(--muted);">' +
+              '<b style="color: var(--text);">' + esc(primary.name) + '</b>' +
+              (primary.details ? ' — ' + esc(primary.details) : '') +
+            '</p>';
+        } else if (d.listening_to_spotify && d.spotify) {
+          extra +=
+            '<p class="mt-2 text-xs leading-relaxed line-clamp-2" style="color: var(--muted);">' +
+              'listening to <b style="color: var(--text);">' + esc(d.spotify.song) + '</b>' +
+              (d.spotify.artist ? ' · ' + esc(d.spotify.artist) : '') +
+            '</p>';
+        }
+
+        body.setAttribute('data-state', 'ready');
+        body.innerHTML =
+          '<div>' +
+            '<div class="flex items-center gap-3">' +
+              '<div class="relative h-12 w-12 shrink-0">' +
+                '<img src="' + esc(discordAvatar(user)) + '" alt="" class="h-full w-full rounded-full border-2 object-cover" style="border-color: var(--border); background: var(--tile);" />' +
+                '<span class="status-dot ' + esc(status) + '"></span>' +
+              '</div>' +
+              '<div class="min-w-0">' +
+                '<div class="font-bold text-sm truncate" style="color: var(--heading);">' + esc(name) + '</div>' +
+                '<div class="text-xs truncate" style="color: var(--muted);">' + esc(STATUS_LABEL[status] || status) + '</div>' +
+              '</div>' +
+            '</div>' +
+            extra +
+          '</div>' +
+          '<a class="widget-link mt-3" href="https://discord.com/users/' + DISCORD_ID + '" target="_blank" rel="noopener">open discord ↗</a>';
+      }
+      function discordFallback() {
+        const el = document.getElementById('discordWidget');
+        if (!el) return;
+        const body = el.querySelector('.widget-body');
+        if (!body) return;
+        body.setAttribute('data-state', 'error');
+        body.innerHTML =
+          '<p class="text-xs leading-relaxed" style="color: var(--muted);">presence isn\'t available right now.</p>' +
+          '<a class="widget-link mt-3" href="https://discord.com/users/' + DISCORD_ID + '" target="_blank" rel="noopener">open discord ↗</a>';
+      }
+      function loadPresence() {
+        if (!document.getElementById('discordWidget')) return;
+        fetch('https://api.lanyard.rest/v1/users/' + DISCORD_ID)
+          .then((res) => res.json().then((json) => ({ ok: res.ok, json })))
+          .then((r) => {
+            if (!r.ok || !r.json || !r.json.success) throw new Error('lanyard');
+            renderDiscord(r.json.data);
+          })
+          .catch(discordFallback);
+      }
+
+      applyTheme(theme);
+      loadGithub();
+      loadPresence();
+      setInterval(loadPresence, 60000);
 
       wallpaperToggle.addEventListener('click', () => {
         const wallpaperOnly = document.body.classList.toggle('wallpaper-only');
@@ -293,7 +643,7 @@
       updateClock();
       setInterval(updateClock, 1000);
 
-      /* ---- Border Spotlight Tracking ---- */
+      /* ---- Border Spotlight & Button Glow Tracking ---- */
       document.querySelectorAll('.card').forEach((card) => {
         card.addEventListener('mousemove', (e) => {
           const rect = card.getBoundingClientRect();
@@ -303,12 +653,24 @@
           // Mouse coords for border glow spotlight
           card.style.setProperty('--mouse-x', `${x}px`);
           card.style.setProperty('--mouse-y', `${y}px`);
-
         });
 
         card.addEventListener('mouseleave', () => {
           card.style.setProperty('--mouse-x', `-999px`);
           card.style.setProperty('--mouse-y', `-999px`);
+        });
+      });
+
+      document.querySelectorAll('.glow-btn').forEach((btn) => {
+        btn.addEventListener('mousemove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          btn.style.setProperty('--btn-x', `${e.clientX - rect.left}px`);
+          btn.style.setProperty('--btn-y', `${e.clientY - rect.top}px`);
+        });
+
+        btn.addEventListener('mouseleave', () => {
+          btn.style.setProperty('--btn-x', '-999px');
+          btn.style.setProperty('--btn-y', '-999px');
         });
       });
 
@@ -326,10 +688,10 @@
       const petals = [];
       const TOTAL_PETALS = 38;
       const petalColors = [
-        'rgba(255, 111, 91, ',
-        'rgba(255, 145, 91, ',
-        'rgba(255, 184, 105, ',
-        'rgba(255, 215, 173, '
+        'rgba(255, 102, 178, ',
+        'rgba(232, 112, 186, ',
+        'rgba(245, 168, 214, ',
+        'rgba(255, 216, 240, '
       ];
 
       class Petal {
